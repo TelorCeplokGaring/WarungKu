@@ -1930,12 +1930,11 @@
     }
 
     function exportReportCSV() {
-      let csv = 'ID Transaksi,Tanggal,Waktu,Kasir,Total Pembayaran
-';
+      const rows = ['ID Transaksi,Tanggal,Waktu,Kasir,Total Pembayaran'];
       db.transactions.forEach(t => {
-        csv += `${t.id},${t.date},${t.time},"${t.cashier}",${t.total}
-`;
+        rows.push(`${t.id},${t.date},${t.time},"${t.cashier}",${t.total}`);
       });
+      const csv = rows.join('\n');
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
